@@ -1,6 +1,6 @@
 # 学习状态
 
-Last updated: 2026-11-19 (B6 binary cross-entropy comparison completed; signed loss expressions pending).
+Last updated: 2026-11-26 (B7 continuation; correlation, MSE, gradient update, train-versus-test evaluation, overfitting, and one confusion-matrix case verified).
 
 ## 已知偏好
 
@@ -15,12 +15,12 @@ Last updated: 2026-11-19 (B6 binary cross-entropy comparison completed; signed l
 ## 当前定位
 
 - 路线：基础桥接 → 整合后的 ML（含周志华西瓜书 16 章）→ DL → LLM；Andrew Ng-inspired concepts are woven into the same route. Planned length is about 26–30 weeks, adjusted by mastery.
-- Current module: B6, probability and loss. B5 scalar backpropagation is complete for the worked example: at x=2,y=3,w=1,b=0, the learner computed gradient [-4,-2], updated [1,0] to [1.4,0.2] with η=.1, and checked new ŷ=3, L=0. B4 focused gradient checkpoint is also complete; earlier gaps and learner requests to proceed after reported slips remain recorded.
-- Current study session: [2026-11-18-03](sessions/2026-11-18-03.md). Previous session: [2026-11-18-02](sessions/2026-11-18-02.md).
-- Session status: in progress, started 2026-11-18 and continued 2026-11-19 (Asia/Shanghai). Actual duration and learner feeling are not reported.
+- Current module: B7, statistics. B5 scalar backpropagation is complete for the worked example: at x=2,y=3,w=1,b=0, the learner computed gradient [-4,-2], updated [1,0] to [1.4,0.2] with η=.1, and checked new ŷ=3, L=0. B4 focused gradient checkpoint is also complete; earlier gaps and learner requests to proceed after reported slips remain recorded.
+- Current study session: [2026-11-23-01](sessions/2026-11-23-01.md). Previous session: [2026-11-18-03](sessions/2026-11-18-03.md).
+- Session status: in progress, started 2026-11-23 (Asia/Shanghai). Actual duration and learner feeling are not reported.
 - 已完成的准备：学习助手约定、课程设计、基础范围对照与桥接计划、诊断题、Attention 预览课与演示初始化。
 - 已完成的学习模块：无。准备材料不计入学习完成。
-- Next step: write the binary cross-entropy expressions `-ln(0.9)` and `-ln(0.6)` for `y=1`, without evaluating the logarithms. Short B6 reviews are due on 2026-11-19.
+- Next step: complete the confusion-matrix mappings, then calculate accuracy, precision, and recall. Other pending reviews remain in the queue.
 - End-of-session evidence: gradient calculations, loss comparison, local chain-rule steps, reverse order, weighted-path derivative, model-path explanation, full model gradient, parameter update, and post-update loss check have evidence. B5 scalar model backpropagation is complete for the worked example. B6 probability reading, negative log-loss direction, mean loss, confident-error transfer, and one-hot categorical cross-entropy also have independent evidence.
 
 ## 掌握证据
@@ -37,6 +37,42 @@ Last updated: 2026-11-19 (B6 binary cross-entropy comparison completed; signed l
 | Signed prediction error | 需提示 (successful follow-up) | After correcting 19−16 to +3, learner correctly wrote 8−12=−4. Independent stability not established |
 | MSE calculation | 可独立完成 (numerical variation) | Correctly answered 17/3=5.66… for new predictions without a supplied error expansion; working not submitted. Cancellation explanation recorded separately below |
 | Why square errors | 可独立完成 | Correctly explained that signed errors can cancel when added directly; English wording does not affect mathematical credit |
+| Conditional probability: restricted group | 可独立完成 | Independently answered `3/4` for 3 urgent among 4 billing requests, then `1/3` for 2 urgent among 6 technical requests. Correctly explained that `75%` uses billing requests as the reference group, while `30%` is the joint event's percentage among all requests |
+| Conditional probability multiplication rule | 可独立完成 (first application) | Independently evaluated `P(urgent and billing)=P(urgent | billing)P(billing)=(3/4)(4/10)=3/10`; formula meaning and arithmetic verified |
+| Reverse conditional probability | 未评估 (worked example shown) | Learner said “I got it. go ahead” instead of answering `P(billing | urgent)` and later chose to continue instead of comparing the two values. Tutor showed `3/5=60%` and explained that `75%` is larger; no independent evidence claimed |
+| Bayes prior probability | 可独立完成 (first identification) | In a 100-request example with 20 urgent requests, independently identified the prior `P(urgent)=20/100` before seeing the evidence “refund” |
+| Bayes likelihood | 可独立完成 (first identification) | Independently identified `P(refund | urgent)=15/20=75%` in the same example |
+| Bayes posterior | 可独立完成 (first calculation) | Independently calculated `P(urgent | refund)=15/25=60%`; correctly interpreted the evidence as updating the prior from 20% to 60% |
+| Gaussian spread | 可独立完成 (conceptual comparison) | Correctly answered that, with the same mean, the Gaussian with the larger `sigma` is more spread out |
+| Gaussian notation | 可独立完成 | From `X ~ N(10, 2^2)`, independently identified `mu=10` and `sigma=2`; then independently identified `sigma=3` and `sigma^2=9` in `X ~ N(5,3^2)` |
+| Gaussian z-score | 可独立完成 (signed calculation) | For `X ~ N(10,2^2)` and `x=6`, independently calculated `z=(6-10)/2=-2`; sign and magnitude interpretation were then explained |
+| Gaussian z-score interpretation | 可独立完成 | Correctly answered that `x=14` and `x=6` are equally far from the mean because their z-scores are `2` and `-2`; sign gives direction and absolute value gives distance |
+| Gaussian symmetry | 可独立完成 | For a symmetric Gaussian centered at 10, independently answered that `P(X>10)` and `P(X<10)` are the same |
+| Gaussian one-standard-deviation interval | 可独立完成 (successful retry) | After support on `mu=10, sigma=2`, independently constructed `[2,8]` for `mu=5, sigma=3`; correctly used `[mu-sigma,mu+sigma]` |
+| Gaussian two-standard-deviation interval | 可独立完成 | For `X ~ N(10,2^2)`, independently constructed `[6,14]` using `[mu-2sigma,mu+2sigma]`; approximate 95% interpretation was supplied |
+| Gaussian three-standard-deviation interval | 可独立完成 | For `X ~ N(10,2^2)`, independently constructed `[4,16]` using `[mu-3sigma,mu+3sigma]`; approximate 99.7% interpretation was supplied |
+| Discrete versus continuous classification | 可独立完成 (successful retry) | Initially selected delivery time as continuous and later reversed a forced-choice check; after a simpler count-versus-measurement example, independently selected number of messages as discrete. Corrected distinction: counts are discrete; lengths are continuous |
+| Discrete exact-value probability | 可独立完成 (first check) | Given `P(X=3)=0.2` for a discrete urgent-request count, independently answered `20%` for the probability of exactly 3 urgent requests |
+| Continuous interval probability | 可独立完成 | For continuous delivery time, independently selected `P(10<T<11)` rather than `P(T=10.5)` as the useful probability question |
+| PDF area and probability | 可独立完成 (first check) | Independently selected the area under the PDF over an interval, rather than the height at one point, as the probability |
+| PDF interval width intuition | 可独立完成 | Correctly identified the longer interval as usually having larger probability when both intervals are near a region with similar density; connected this to area as width times height |
+| Discrete expectation | 可独立完成 (calculation and direction; delayed review passed) | Initially omitted the zero outcome as a factor. After feedback, correctly wrote `0*0.6+5*0.4=2`, then independently wrote `2*0.75+6*0.25=1.5+1.5=3`. On 2026-11-23, independently calculated `E[X]=0(0.6)+5(0.4)=2` in the delayed review. Correctly predicted that expectation increases when probability shifts from `2` to `6`; explanation supplied by tutor |
+| Discrete variance | 可独立完成 (changed calculation) | Initially mixed repeated outcomes with probability weights. After correction and a focused retry, independently wrote `1*0.8+16*0.2=4` on 2026-11-23 for outcomes `1` and `6` with mean `2`, with no method hint and no extra division. In the current session, independently calculated `1(0.75)+9(0.25)=3` for outcomes `2` and `6` with mean `3` |
+| Standard deviation and units | 可独立完成 | Correctly answered `3 min` for variance `9 min^2`; the square root returns the original unit |
+| Sample mean | 可独立完成 | Independently calculated `\bar{x}=(2+4+6)/3=4`; distinction from population expectation was explained |
+| Sample variance | 可独立完成 | For `[1,3,5]`, independently calculated `\bar{x}=9/3=3` and `s^2=(4+0+4)/(3-1)=4`; the `n-1` denominator was used correctly |
+| Sample covariance | 可独立完成 | For `X=[1,2,3]`, `Y=[3,2,1]`, with both means `2`, independently calculated covariance `-1`; deviation products sum to `-2`, divided by `n-1=2` |
+| Correlation interpretation | 需提示 (all three cases verified after support) | Initially did not know the meanings of `r=1`, `r=-1`, and `r=0`. After concrete examples, independently selected `r=-1` for a perfect opposite-direction line, `r=1` for a perfect same-direction line, and `r=0` for scattered points with no clear straight-line pattern. Boundary that `r=0` does not rule out nonlinear dependence was explained |
+| Correlation versus prediction error | 可独立完成 | Independently explained that `r=1` does not automatically mean zero model error; compare predicted `Y_hat` with actual `Y` and calculate MSE. After a focused correction, independently included a zero-error term and divided by all `n=3` observations, obtaining `2/3` |
+| Gradient direction | 可独立完成 | After explanation that the gradient points uphill and the negative gradient reverses it, independently answered that `dL/dtheta=5` means gradient descent decreases `theta` and `dL/dtheta=-2` means it increases `theta`. Independently calculated `theta_new=5.2` from `theta=5`, gradient `-2`, and `eta=0.1` |
+| Train versus test evaluation | 可独立完成 | Independently selected `MSE_test=5` as the measure of performance on unseen data when `MSE_train=1` and `MSE_test=5` |
+| Overfitting explanation | 可独立完成 | Independently explained that the model learned the training-data pattern well but that pattern does not generalize well to new data |
+| Confusion matrix: false positive | 可独立完成 | Correctly identified a spam prediction for a non-spam email as `FP` |
+| Standard deviation and units | 可独立完成 (numerical answer with unit) | Given a delivery-time variance of `9 min^2`, correctly answered `3 min`. No working submitted |
+| Gaussian error density | 需提示 (center distinction) | Correctly chose prediction `11` over `14` for an observed time of `12` because it is closer, but called `12` the center. Tutor clarified that the error distribution is centered at `0` and each delivery-time distribution is centered at its own prediction |
+| Gaussian equal-opposite-error symmetry | 可独立完成 | For observed time `12` and predictions `11` and `13`, independently answered that the densities are the same because the errors are `+1` and `-1` with equal absolute size and the same spread |
+| Gaussian negative log density and squared error | 可独立完成 (qualitative comparison) | Independently selected `e=2` as having larger negative log loss than `e=1` under fixed `sigma`, because the squared error is larger |
+| Gaussian NLL to MSE bridge | 可独立完成 (fixed-variance; learned-variance boundary understood) | Independently answered that equal-opposite errors have equal density, selected `e=2` as the larger fixed-variance negative log-density case, calculated `1^2+(-2)^2+0^2=5`, compared Model A `[1,-2,0]` with Model B `[0,1,1]` (SSE `5` vs `2`, MSE `5/3` vs `2/3`), and correctly explained that different learned `sigma` values can change the NLL result. The separate profiled-likelihood result was not assessed |
 | Trainable parameters | 可独立完成 (immediate recognition) | Correctly answered weights and bias after explanation and a two-option question; independent loss/parameter explanation pending |
 | Comparing tested bias values | 可独立完成 (table choice) | Correctly chose b=0 as a loss-lowering move from b=1, over the offered b=2 alternative; no claim of optimality |
 | Average slope | 需提示 (successful repair) | On 2026-11-15 correctly wrote reverse changes −7/3 and −1 and ratio +7/3 after correction of prior forward setup; independent stability unassessed |
@@ -120,3 +156,26 @@ Last updated: 2026-11-19 (B6 binary cross-entropy comparison completed; signed l
 - 2026-11-19 / B6 Bernoulli MLE derivation / Learner independently solved `3/p - 1/(1-p)=0` to `p=3/4` / Complete worked MLE path verified, including agreement with `k/n`; concavity check supplied / Next: connect likelihood, NLL, and binary cross-entropy.
 - 2026-11-19 / B6 vocabulary / Learner asked for the simple-English meaning of “binary cross-entropy” / Explained two labels plus a probability-mismatch penalty and connected it to binary NLL / Next: compare two correct-label probabilities.
 - 2026-11-19 / B6 binary cross-entropy comparison / Learner correctly selected `p=0.9` as lower loss than `p=0.6` for true urgent `y=1` / Correct qualitative transfer; corrected `y` versus `p` wording / Next: write both signed loss expressions.
+- 2026-11-19 / B6 signed binary cross-entropy / Learner independently wrote the full expressions for `y=1` at `p=0.9` and `p=0.6`, including the zero terms / Symbolic substitution verified; next test uses `y=0`.
+- 2026-11-19 / B6 binary cross-entropy for `y=0` / Learner independently gave `-ln(0.1)` for `y=0,p=0.9` / Both label branches verified; next: average two example losses.
+- 2026-11-19 / B6 mean binary cross-entropy / Learner independently wrote `(-ln(0.8)-ln(0.7))/2` for two observations with different labels / Per-example true probabilities and averaging verified / Next: connect mean BCE to log-likelihood maximization.
+- 2026-11-19 / B6 likelihood and mean-loss connection / Learner said they did not know why the objectives match / Derived `mean BCE=-(1/n)log L` and explained fixed positive scaling plus direction reversal / Independent restatement pending.
+- 2026-11-19 / B6 negative log-likelihood ranking / Learner independently selected Model A for `log L_A=-2` versus `log L_B=-5` / Numerical ranking verified / Next: one-sentence explanation of the equivalent objectives.
+- 2026-11-19 / B6 objective equivalence / Learner explained that mean BCE has the opposite sign from log-likelihood / Added that `1/n` is fixed positive scaling; current Bernoulli MLE-to-BCE small goal complete / Next: sigmoid output and probability bounds.
+- 2026-11-19 / B6 logarithm purpose / Learner asked why log is applied to likelihood / Explained product-to-sum, easier derivatives, numerical stability, and unchanged optimum due to monotonicity / Next: connect to sigmoid.
+- 2026-11-19 / B6 sigmoid midpoint / Learner independently answered `sigma(0)=1/2` / Midpoint check verified; positive and negative direction pending.
+- 2026-11-19 / B6 positive sigmoid direction / Learner independently selected `sigma(2)>0.5` / Correctly connected `e^(-2)<1` to the denominator and output / Next: test a negative logit.
+- 2026-11-19 / B6 negative sigmoid direction / Learner independently selected `sigma(-2)<0.5` / Correctly connected `e^2>1` to the denominator and output / Next: explain strict bounds `0<sigma(z)<1`.
+- 2026-11-19 / B6 strict sigmoid bounds / Learner noted that `e^(-z)` never equals zero and that `sigma(-2)>0` / Tutor generalized both bounds to finite real inputs / Next: apply sigmoid to a linear score.
+- 2026-11-20 / B6 sigmoid vocabulary / Learner asked what “sigmoid” means / Explained S-shaped behavior, probability-range mapping, midpoint, and logistic-function synonym / Next: apply sigmoid to `z=wx+b`.
+- 2026-11-20 / B6 sigmoid linear-score transfer / Learner correctly calculated `z=-1` for `w=2,b=-3,x=1` but selected `sigma(z)>0.5` / Corrected that negative `z` gives `p<0.5`; local transfer retry pending.
+- 2026-11-20 / B6 sigmoid direction correction / Learner independently corrected `sigma(-1)` to below `0.5` after checking `e^1>1` / Negative-score direction verified on retry / Next: try a new linear score.
+- 2026-11-20 / B6 new linear-score variation / Learner independently calculated `z=1` for `w=2,b=-3,x=2` and selected `sigma(z)>0.5` / Positive-score direction verified on a new example / Next: distinguish score from probability transformation.
+- 2026-11-20 / B6 score versus probability / Learner did not know how to explain the two roles / Used `z=1` versus `p≈0.73` to make the distinction concrete / Next: check why a raw score of `1` does not mean a probability of `100%`.
+- 2026-11-21 / B6 probability step / Learner correctly selected the sigmoid after the score-to-probability example / Recognition verified; independent explanation still unassessed / Next: use the predicted probability in a binary log-loss review.
+- 2026-11-21 / B6 delayed log-loss review / Learner correctly wrote `-ln(0.27)` for predicted urgent probability `0.73` and true label `0` / Correct signed loss for label `0`; label `1` review pending.
+- 2026-11-21 / B6 delayed log-loss review, label `1` / Learner correctly wrote `-ln(0.73)` with the same prediction / Both signed expressions correct.
+- 2026-11-21 / B6 delayed binary cross-entropy explanation / Learner answered “because the right choice changes” / Correct core idea without a new hint: the true label changes, so the loss uses a different probability from the same prediction / Review complete; move to conditional probability within B6.
+- 2026-11-23 / B6 Gaussian NLL to MSE bridge / Learner independently answered the equal-opposite-error density check, selected `e=2` for the larger fixed-variance negative log density, and calculated the sum of squared errors for `1,-2,0` as `5` / Calculation and qualitative direction verified; explicit objective formula and transfer pending.
+- 2026-11-23 / B6 Gaussian NLL to MSE bridge transfer / Learner independently compared Model A `[1,-2,0]` and Model B `[0,1,1]`, calculating SSE `5` vs `2` and MSE `5/3` vs `2/3`, then selected Model B / Fixed-variance transfer verified; next check is the assumption that `sigma` is fixed.
+- 2026-11-23 / B6 Gaussian NLL boundary / Learner independently explained that different learned values of `sigma` can change the Gaussian NLL ranking / Fixed-variance assumption and scope boundary understood; profiled learned-variance comparison left unassessed.
