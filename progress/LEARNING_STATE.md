@@ -1,6 +1,6 @@
 # 学习状态
 
-Last updated: 2026-11-26 (B7 continuation; correlation, MSE, gradient update, train-versus-test evaluation, overfitting, and one confusion-matrix case verified).
+Last updated: 2026-11-27 (B7 session ended; correlation, MSE, gradient update, train-versus-test evaluation, overfitting, classification metrics, threshold direction, recall-denominator meaning, and numeric recall verified; CLT introduced but not assessed).
 
 ## 已知偏好
 
@@ -17,10 +17,10 @@ Last updated: 2026-11-26 (B7 continuation; correlation, MSE, gradient update, tr
 - 路线：基础桥接 → 整合后的 ML（含周志华西瓜书 16 章）→ DL → LLM；Andrew Ng-inspired concepts are woven into the same route. Planned length is about 26–30 weeks, adjusted by mastery.
 - Current module: B7, statistics. B5 scalar backpropagation is complete for the worked example: at x=2,y=3,w=1,b=0, the learner computed gradient [-4,-2], updated [1,0] to [1.4,0.2] with η=.1, and checked new ŷ=3, L=0. B4 focused gradient checkpoint is also complete; earlier gaps and learner requests to proceed after reported slips remain recorded.
 - Current study session: [2026-11-23-01](sessions/2026-11-23-01.md). Previous session: [2026-11-18-03](sessions/2026-11-18-03.md).
-- Session status: in progress, started 2026-11-23 (Asia/Shanghai). Actual duration and learner feeling are not reported.
+- Session status: ended, started 2026-11-23 and ended 2026-11-27 (Asia/Shanghai). Actual duration and learner feeling are not reported.
 - 已完成的准备：学习助手约定、课程设计、基础范围对照与桥接计划、诊断题、Attention 预览课与演示初始化。
 - 已完成的学习模块：无。准备材料不计入学习完成。
-- Next step: complete the confusion-matrix mappings, then calculate accuracy, precision, and recall. Other pending reviews remain in the queue.
+- Next step: resume the CLT check: calculate `SE(bar X)=12/sqrt(36)`, then explain why sample means become more stable as `n` grows. Other pending reviews remain in the queue.
 - End-of-session evidence: gradient calculations, loss comparison, local chain-rule steps, reverse order, weighted-path derivative, model-path explanation, full model gradient, parameter update, and post-update loss check have evidence. B5 scalar model backpropagation is complete for the worked example. B6 probability reading, negative log-loss direction, mean loss, confident-error transfer, and one-hot categorical cross-entropy also have independent evidence.
 
 ## 掌握证据
@@ -68,6 +68,13 @@ Last updated: 2026-11-26 (B7 continuation; correlation, MSE, gradient update, tr
 | Train versus test evaluation | 可独立完成 | Independently selected `MSE_test=5` as the measure of performance on unseen data when `MSE_train=1` and `MSE_test=5` |
 | Overfitting explanation | 可独立完成 | Independently explained that the model learned the training-data pattern well but that pattern does not generalize well to new data |
 | Confusion matrix: false positive | 可独立完成 | Correctly identified a spam prediction for a non-spam email as `FP` |
+| Accuracy | 可独立完成 | For `TP=7`, `TN=5`, `FP=1`, `FN=2`, independently calculated `(7+5)/(7+5+1+2)=12/15=0.8` |
+| Precision | 可独立完成 | For `TP=7` and `FP=1`, independently calculated `7/(7+1)=7/8=0.875` |
+| Recall | 可独立完成 | For `TP=7` and `FN=2`, independently calculated `7/(7+2)=7/9≈0.778` |
+| F1 score | 可独立完成 | Using precision `7/8` and recall `7/9`, independently calculated `98/119=14/17≈0.824` |
+| Precision versus recall denominators | 可独立完成 (after concrete support) | Initially supplied `TP/(TP+FP)` for recall and repeated the choice once. In the concrete disease example, independently selected “sick people found + sick people missed” as the recall denominator, corresponding to `TP+FN`; then independently calculated `8/(8+2)=0.8` |
+| Central Limit Theorem | 未评估 | Introduced that CLT concerns the distribution of repeated sample means, not raw data becoming normal; standard error scales as `sigma/sqrt(n)` under common conditions |
+| Metric choice by error cost | 可独立完成 | Independently selected `FN` as the more dangerous error in disease screening, supporting the importance of recall in that application |
 | Standard deviation and units | 可独立完成 (numerical answer with unit) | Given a delivery-time variance of `9 min^2`, correctly answered `3 min`. No working submitted |
 | Gaussian error density | 需提示 (center distinction) | Correctly chose prediction `11` over `14` for an observed time of `12` because it is closer, but called `12` the center. Tutor clarified that the error distribution is centered at `0` and each delivery-time distribution is centered at its own prediction |
 | Gaussian equal-opposite-error symmetry | 可独立完成 | For observed time `12` and predictions `11` and `13`, independently answered that the densities are the same because the errors are `+1` and `-1` with equal absolute size and the same spread |
